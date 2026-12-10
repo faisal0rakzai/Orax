@@ -1,40 +1,25 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, MoveUpRight } from "lucide-react";
 import { HomeHero } from "@/components/home-hero";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
-import { services } from "@/data/site-content";
+import { services, conceptProjects } from "@/data/site-content";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Building beyond the ordinary. | ORAX", "Engineering the future of construction, property development and global infrastructure.", "/");
-
-const pillars = [
-  ["01", "BUILDERS & DEVELOPERS", "From first brief to final handover, we align ambition with a clear path to delivery."],
-  ["02", "REAL ESTATE DEVELOPMENT", "Places with a point of view: considered, contextual and designed for enduring value."],
-  ["03", "GLOBAL INFRASTRUCTURE", "The systems, connections and civic gestures that make tomorrow’s cities possible."],
-  ["04", "ENGINEERING & DESIGN", "Technical intelligence that turns a bold idea into a buildable, beautiful outcome."],
-];
+export const metadata = pageMetadata("Building the future. Developing possibilities. | ORAX", "Construction, property development, engineering and infrastructure solutions with a forward-looking global vision.", "/");
+const sectors = [["01", "Construction", "Coordinated delivery, quality management and buildability from the outset."], ["02", "Builders & Developers", "Development thinking that connects commercial intent with places people value."], ["03", "Real Estate Development", "Property concepts shaped by context, function and enduring value."], ["04", "Infrastructure", "The systems and connections that support communities, cities and opportunity."], ["05", "Engineering & Design", "Design and technical intelligence aligned around a clear, buildable outcome."]];
 
 export default function HomePage() {
   return <>
     <HomeHero />
-    <main id="experience">
-      <section className="section section--void intro-immersive">
-        <div className="section-inner intro-immersive__grid">
-          <Reveal><p className="eyebrow eyebrow--light"><span className="eyebrow-mark" />ORAX immersive introduction</p><p className="intro-immersive__number">01<span>/07</span></p></Reveal>
-          <Reveal delay={.12}><h2>We build the places<br /><em>that move the world.</em></h2><p className="body-copy body-copy--light">ORAX brings construction, property development, engineering, design and infrastructure into one connected conversation. Not just to imagine what comes next, but to make it real.</p><Link href="/about" className="text-link text-link--light">Discover the ORAX approach <ArrowUpRight size={15} /></Link></Reveal>
-        </div>
-      </section>
-
-      <section className="section section--mist" id="capabilities">
-        <div className="section-inner"><Reveal><SectionHeading eyebrow="The connected advantage" title="One direction. Every discipline." description="The strongest environments happen when the creative, technical and commercial decisions move together." /></Reveal><div className="pillar-grid">{pillars.map(([number, title, text], index) => <Reveal key={number} delay={index * .06}><article className="pillar-card"><span>{number} / ORAX</span><h3>{title}</h3><p>{text}</p><MoveUpRight size={18} /></article></Reveal>)}</div></div>
-      </section>
-
-      <section className="section section--emerald capability-marquee"><div className="section-inner capability-marquee__inner"><Reveal><p className="eyebrow eyebrow--light"><span className="eyebrow-mark" />Selected capabilities</p><h2>Designed to connect<br /><em>ambition with impact.</em></h2></Reveal><div className="capability-list">{services.slice(0, 6).map((service, index) => <Link href={`/services/${service.slug}`} className="capability-item" key={service.slug}><span>{String(index + 1).padStart(2, "0")}</span><strong>{service.title}</strong><ArrowUpRight size={18} /></Link>)}</div></div></section>
-
-      <section className="section section--void systems-section"><div className="section-inner systems-section__grid"><Reveal><div className="systems-visual"><div className="systems-visual__ring" /><div className="systems-visual__core">ORAX<br /><span>SYSTEM 01</span></div><span className="systems-visual__label">LIVE / BUILDING SYSTEMS</span></div></Reveal><Reveal delay={.12}><p className="eyebrow eyebrow--light"><span className="eyebrow-mark" />The future, engineered</p><h2>Built with care for <em>what comes next.</em></h2><p className="body-copy body-copy--light">Good project decisions account for more than the day of handover. We bring quality, safety, responsibility and innovation into the project conversation from the outset.</p><div className="systems-points"><span>01 / PLAN FOR QUALITY</span><span>02 / DESIGN FOR LIFE</span><span>03 / BUILD FOR TOMORROW</span></div></Reveal></div></section>
-
-      <section className="section section--lime final-cta"><div className="section-inner final-cta__inner"><p className="eyebrow"><span className="eyebrow-mark" />Your next move</p><h2>Let&apos;s make the brief<br /><em>buildable.</em></h2><Link href="/contact?type=project" className="button button--dark">Start a project <ArrowUpRight size={16} /></Link></div></section>
+    <main>
+      <section className="section section--compact" id="about"><div className="section-inner intro-split"><div className="intro-split__aside"><p className="eyebrow"><span className="eyebrow-mark" />About ORAX</p><p className="intro-split__statement">A considered approach to how places are imagined, engineered and built.</p></div><div className="intro-split__body body-copy"><p>ORAX brings construction, property development, engineering, design and infrastructure into one connected project conversation. We create a clearer path from early brief to coordinated delivery.</p><p>Our work is grounded in local context and informed by a global outlook: ambitious enough to move a project forward, disciplined enough to make it real.</p><Link href="/about" className="text-link">Discover ORAX <ArrowUpRight size={15} /></Link></div></div></section>
+      <section className="section section--mist" id="capabilities"><div className="section-inner"><Reveal><SectionHeading eyebrow="What we do" title="Different disciplines. One direction." description="From construction and development to engineering and infrastructure, we bring the right expertise around the needs of each project." /></Reveal><div className="division-grid division-grid--five">{sectors.map(([number, title, text], index) => <Reveal key={number} delay={index * .04}><article className="division-card"><span className="division-card__number">{number} / ORAX</span><h3>{title}</h3><p>{text}</p><span className="division-card__arrow"><MoveUpRight size={16} /></span></article></Reveal>)}</div></div></section>
+      <section className="section"><div className="section-inner"><Reveal><SectionHeading eyebrow="Our capabilities" title="A connected set of services." description="Bring the right disciplines together around the needs of the project, from design and engineering through to construction and management." /></Reveal><div className="service-list">{services.slice(0, 6).map((service) => <Link className="service-row" href={`/services/${service.slug}`} key={service.slug}><span className="service-row__num">{service.number}</span><h3>{service.title}</h3><p>{service.summary}</p><span className="service-row__icon"><ArrowUpRight size={17} /></span></Link>)}</div></div></section>
+      <section className="section section--mist" id="projects"><div className="section-inner"><Reveal><SectionHeading eyebrow="Featured architectural concepts" title="Ideas, clearly labelled." description="Illustrative studies show how ORAX approaches residential, commercial and infrastructure opportunities. They are concepts, not completed ORAX projects." /></Reveal><div className="project-grid">{conceptProjects.map((project, index) => <Reveal key={project.slug} delay={index * .05}><article className="project-card"><div className="project-card__image"><Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 640px) 100vw, 33vw" /><span className="project-card__tag">Illustrative concept</span></div><div className="project-card__body"><div className="project-card__meta"><span>{project.category}</span><span>0{index + 1}</span></div><h3>{project.title}</h3><p>{project.summary}</p></div></article></Reveal>)}</div><p className="project-disclaimer"><strong>Illustrative only.</strong> These examples do not represent completed ORAX projects, client commissions or contracts.</p></div></section>
+      <section className="section section--paper"><div className="section-inner feature-band"><div className="feature-band__art feature-band__art--photo" aria-label="Architectural concept study" /><div className="feature-band__copy"><p className="eyebrow"><span className="eyebrow-mark" />Global vision · local context</p><h2>Built with care for what comes next.</h2><p>For public institutions, private developers and partners, ORAX brings a measured approach to quality, safety, responsibility and long-term value.</p><div className="feature-points"><div className="feature-point"><span>01</span>Government & public-sector opportunities</div><div className="feature-point"><span>02</span>Private development partnerships</div><div className="feature-point"><span>03</span>Engineering and design collaboration</div></div><Link href="/contact?type=project" className="text-link">Discuss a project <ArrowUpRight size={15} /></Link></div></div></section>
+      <section className="section section--compact"><div className="section-inner cta-panel cta-panel--white"><h2>Have a project in mind?<br />Let&apos;s start with the brief.</h2><div><p>Share the opportunity, scope or challenge. ORAX can begin with a conversation about the right next step.</p><Link href="/contact?type=project" className="button button--lime">Start a project <ArrowUpRight size={16} /></Link></div></div></section>
     </main>
   </>;
 }
