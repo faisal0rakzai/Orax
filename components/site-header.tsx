@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -14,7 +15,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header__inner">
         <Link href="/" className="wordmark" aria-label="ORAX home" onClick={() => setOpen(false)}>
-          <span>ORAX</span><i aria-hidden="true" />
+          <Image src="/brand/orax-logo.png" alt="ORAX" width={62} height={40} className="wordmark__logo" priority />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => (
