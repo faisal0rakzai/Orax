@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="120" viewBox="0 0 420 120" role="img" aria-labelledby="title desc">
+  <title id="title">ORAX wordmark placeholder</title>
+  <desc id="desc">Editable text-only ORAX wordmark. Replace with the approved geometric logo when supplied.</desc>
+  <rect width="420" height="120" fill="#172b2a"/>
+  <text x="28" y="83" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700" letter-spacing="12">ORAX</text>
+  <rect x="352" y="59" width="10" height="10" transform="rotate(45 357 64)" fill="#d6ff3f"/>
+</svg>

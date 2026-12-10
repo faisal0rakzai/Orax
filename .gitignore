@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# TypeScript and tooling caches
+*.tsbuildinfo
+.DS_Store
+.vercel/
