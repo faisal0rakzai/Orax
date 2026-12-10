@@ -1,25 +1,110 @@
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight, MoveUpRight } from "lucide-react";
-import { HomeHero } from "@/components/home-hero";
-import { Reveal } from "@/components/reveal";
-import { SectionHeading } from "@/components/section-heading";
-import { services, conceptProjects } from "@/data/site-content";
-import { pageMetadata } from "@/lib/metadata";
+"use client";
 
-export const metadata = pageMetadata("Building the future. Developing possibilities. | ORAX", "Construction, property development, engineering and infrastructure solutions with a forward-looking global vision.", "/");
-const sectors = [["01", "Construction", "Coordinated delivery, quality management and buildability from the outset."], ["02", "Builders & Developers", "Development thinking that connects commercial intent with places people value."], ["03", "Real Estate Development", "Property concepts shaped by context, function and enduring value."], ["04", "Infrastructure", "The systems and connections that support communities, cities and opportunity."], ["05", "Engineering & Design", "Design and technical intelligence aligned around a clear, buildable outcome."]];
+import "./prototype-home.css";
 
-export default function HomePage() {
-  return <>
-    <HomeHero />
-    <main>
-      <section className="section section--compact" id="about"><div className="section-inner intro-split"><div className="intro-split__aside"><p className="eyebrow"><span className="eyebrow-mark" />About ORAX</p><p className="intro-split__statement">A considered approach to how places are imagined, engineered and built.</p></div><div className="intro-split__body body-copy"><p>ORAX brings construction, property development, engineering, design and infrastructure into one connected project conversation. We create a clearer path from early brief to coordinated delivery.</p><p>Our work is grounded in local context and informed by a global outlook: ambitious enough to move a project forward, disciplined enough to make it real.</p><Link href="/about" className="text-link">Discover ORAX <ArrowUpRight size={15} /></Link></div></div></section>
-      <section className="section section--mist" id="capabilities"><div className="section-inner"><Reveal><SectionHeading eyebrow="What we do" title="Different disciplines. One direction." description="From construction and development to engineering and infrastructure, we bring the right expertise around the needs of each project." /></Reveal><div className="division-grid division-grid--five">{sectors.map(([number, title, text], index) => <Reveal key={number} delay={index * .04}><article className="division-card"><span className="division-card__number">{number} / ORAX</span><h3>{title}</h3><p>{text}</p><span className="division-card__arrow"><MoveUpRight size={16} /></span></article></Reveal>)}</div></div></section>
-      <section className="section"><div className="section-inner"><Reveal><SectionHeading eyebrow="Our capabilities" title="A connected set of services." description="Bring the right disciplines together around the needs of the project, from design and engineering through to construction and management." /></Reveal><div className="service-list">{services.slice(0, 6).map((service) => <Link className="service-row" href={`/services/${service.slug}`} key={service.slug}><span className="service-row__num">{service.number}</span><h3>{service.title}</h3><p>{service.summary}</p><span className="service-row__icon"><ArrowUpRight size={17} /></span></Link>)}</div></div></section>
-      <section className="section section--mist" id="projects"><div className="section-inner"><Reveal><SectionHeading eyebrow="Featured architectural concepts" title="Ideas, clearly labelled." description="Illustrative studies show how ORAX approaches residential, commercial and infrastructure opportunities. They are concepts, not completed ORAX projects." /></Reveal><div className="project-grid">{conceptProjects.map((project, index) => <Reveal key={project.slug} delay={index * .05}><article className="project-card"><div className="project-card__image"><Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 640px) 100vw, 33vw" /><span className="project-card__tag">Illustrative concept</span></div><div className="project-card__body"><div className="project-card__meta"><span>{project.category}</span><span>0{index + 1}</span></div><h3>{project.title}</h3><p>{project.summary}</p></div></article></Reveal>)}</div><p className="project-disclaimer"><strong>Illustrative only.</strong> These examples do not represent completed ORAX projects, client commissions or contracts.</p></div></section>
-      <section className="section section--paper"><div className="section-inner feature-band"><div className="feature-band__art feature-band__art--photo" aria-label="Architectural concept study" /><div className="feature-band__copy"><p className="eyebrow"><span className="eyebrow-mark" />Global vision · local context</p><h2>Built with care for what comes next.</h2><p>For public institutions, private developers and partners, ORAX brings a measured approach to quality, safety, responsibility and long-term value.</p><div className="feature-points"><div className="feature-point"><span>01</span>Government & public-sector opportunities</div><div className="feature-point"><span>02</span>Private development partnerships</div><div className="feature-point"><span>03</span>Engineering and design collaboration</div></div><Link href="/contact?type=project" className="text-link">Discuss a project <ArrowUpRight size={15} /></Link></div></div></section>
-      <section className="section section--compact"><div className="section-inner cta-panel cta-panel--white"><h2>Have a project in mind?<br />Let&apos;s start with the brief.</h2><div><p>Share the opportunity, scope or challenge. ORAX can begin with a conversation about the right next step.</p><Link href="/contact?type=project" className="button button--lime">Start a project <ArrowUpRight size={16} /></Link></div></div></section>
-    </main>
-  </>;
+import { useState } from "react";
+import dynamic from "next/dynamic";
+
+const SpatialWorld = dynamic(() => import("@/components/spatial-world"), {
+  ssr: false,
+  loading: () => (
+    <div className="spatial-world-load" aria-label="Preparing interactive scene">
+      <img src="/manus-storage/public/async-images/WrilNeOuchXhM57r0uxSZb/image-1.webp" alt="Illustrative ORAX development concept with towers, landscaped space and infrastructure." />
+      <span><i />PREPARING THE SPATIAL WORLD</span>
+    </div>
+  ),
+});
+
+const disciplines = [
+  { key: "DEVELOP", label: "DEVELOP", detail: "Places shaped around lasting value — from early vision to a connected, considered development." },
+  { key: "ENGINEER", label: "ENGINEER", detail: "Design intelligence and technical thinking, aligned early so ambition is buildable." },
+  { key: "BUILD", label: "BUILD", detail: "Coordinated delivery for environments that work beautifully and endure." },
+] as const;
+
+export default function Home() {
+  const [active, setActive] = useState<string | null>(null);
+  const [showGuide, setShowGuide] = useState(false);
+
+  const jumpToWorld = () => document.getElementById("spatial-world")?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  return (
+    <div id="top" className="site-shell">
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="ORAX home">
+          <img src="/brand/orax-logo.png" alt="ORAX" />
+          <span className="brand-divider" />
+          <span className="brand-caption">BUILT<br />ENVIRONMENTS</span>
+        </a>
+        <nav className="main-nav" aria-label="Main navigation">
+          <a href="#spatial-world">The world</a>
+          <a href="#disciplines">Disciplines</a>
+          <button className="nav-note" onClick={() => setShowGuide((value) => !value)} aria-expanded={showGuide}>How it works <span aria-hidden="true">↗</span></button>
+        </nav>
+        <a className="header-cta" href="/contact?type=project">Start a project <span aria-hidden="true">↗</span></a>
+        <button className="mobile-note" onClick={() => setShowGuide((value) => !value)} aria-label="Open technical explanation" aria-expanded={showGuide}>i</button>
+      </header>
+
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="eyebrow-rule" />ORAX <span className="eyebrow-slash">/</span> BUILT ENVIRONMENTS</div>
+          <h1 id="hero-title">THE FUTURE<br />TAKES <em>FORM.</em></h1>
+          <p className="hero-description">We develop, engineer and build the places and infrastructure that move the world forward.</p>
+          <div className="hero-actions">
+            <button className="button button-primary" onClick={jumpToWorld}>EXPLORE ORAX <span aria-hidden="true">↗</span></button>
+            <a className="button button-secondary" href="/contact?type=project">START A PROJECT <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="hero-footnote"><span className="status-dot" />ILLUSTRATIVE ARCHITECTURAL CONCEPT <span className="footnote-index">01 — 03</span></div>
+        </div>
+
+        <div className="world-column" id="spatial-world">
+          <div className="world-topline"><span>ORAX / SPATIAL WORLD</span><span>AN INTERACTIVE CONCEPT</span></div>
+          <div className="world-frame">
+            <SpatialWorld onSelectAction={setActive} active={active} />
+            <div className="scene-corner scene-corner-tl" aria-hidden="true" />
+            <div className="scene-corner scene-corner-br" aria-hidden="true" />
+            <div className="scene-caption"><span>01</span><span>A connected built environment</span></div>
+          </div>
+          <div className="world-controls" aria-label="Scene interactions">
+            <span className="drag-cue"><span className="drag-icon" aria-hidden="true">↔</span> DRAG TO EXPLORE</span>
+            <span className="control-divider" />
+            <span className="scroll-cue">SCROLL TO MOVE <span aria-hidden="true">⌄</span></span>
+          </div>
+        </div>
+
+        <div className="side-index" aria-hidden="true"><span>01</span><span className="index-line" /><span>03</span></div>
+      </section>
+
+      <section className="discipline-strip" id="disciplines" aria-label="ORAX disciplines">
+        <div className="discipline-heading"><span>ONE WORLD.</span><span>THREE DISCIPLINES.</span></div>
+        <div className="discipline-list">
+          {disciplines.map((item, i) => (
+            <button key={item.key} className={`discipline ${active === item.key ? "is-active" : ""}`} onClick={() => setActive(active === item.key ? null : item.key)} aria-pressed={active === item.key}>
+              <span className="discipline-number">0{i + 1}</span>
+              <span className="discipline-name">{item.label}</span>
+              <span className="discipline-arrow" aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {active && (
+        <aside className="detail-panel" aria-live="polite" aria-label={`${active.toLowerCase()} details`}>
+          <div className="detail-top"><span>ORAX / {active}</span><button onClick={() => setActive(null)} aria-label="Close discipline detail">×</button></div>
+          <p>{disciplines.find((item) => item.key === active)?.detail}</p>
+        </aside>
+      )}
+
+      {showGuide && (
+        <aside className="guide-panel" aria-label="Technical explanation">
+          <div className="guide-head"><span>DESIGN REVIEW / TECHNICAL NOTE</span><button onClick={() => setShowGuide(false)} aria-label="Close technical explanation">×</button></div>
+          <h2>A world you can move through.</h2>
+          <p>The scene is built from real-time Three.js geometry: individually composed building masses, glazed floor bands, podiums, roads, planted courts and landscape. OrbitControls adds damped drag and scroll exploration; the opening camera move respects reduced-motion preferences.</p>
+          <p>Three named markers connect the 3D world to accessible HTML controls. Rendering resolution is capped and adjusted for device capability. If WebGL cannot start or frame rate remains low, a bespoke static architectural concept image takes over.</p>
+          <div className="guide-meta"><span>SCENE: THREE.JS / WEBGL</span><span>STATUS: CONCEPT ONLY</span></div>
+        </aside>
+      )}
+
+      <footer className="site-footer"><span>ORAX <span className="footer-dot">/</span> BUILT ENVIRONMENTS</span><span>DESIGNED FOR WHAT COMES NEXT.</span><button onClick={() => setShowGuide(true)}>Prototype notes <span aria-hidden="true">↗</span></button></footer>
+    </div>
+  );
 }
